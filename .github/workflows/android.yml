@@ -1,0 +1,61 @@
+ndroid.yml
+
+
+    
+  
+name: NIM Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Test puzzle logic
+        run: |
+          mkdir -p /tmp/nim-tests
+          javac -d /tmp/nim-tests app/src/main/java/de/olivermaass/nim/PuzzleState.java tests/PuzzleStateTest.java
+          java -cp /tmp/nim-tests de.olivermaass.nim.PuzzleStateTest
+      - name: Build and lint
+        env:
+          NIM_KEYSTORE_BASE64: ${{ secrets.NIM_KEYSTORE_BASE64 }}
+          NIM_KEYSTORE_PASSWORD: ${{ secrets.NIM_KEYSTORE_PASSWORD }}
+          NIM_KEY_ALIAS: ${{ secrets.NIM_KEY_ALIAS }}
+          NIM_KEY_PASSWORD: ${{ secrets.NIM_KEY_PASSWORD }}
+        run: |
+          if [ -n "$NIM_KEYSTORE_BASE64" ]; then
+            export NIM_SIGNING_FILE="$RUNNER_TEMP/nim-signing.jks"
+            printf '%s' "$NIM_KEYSTORE_BASE64" | base64 --decode > "$NIM_SIGNING_FILE"
+          fi
+          gradle --no-daemon :app:assembleDebug :app:lintDebug
+      - name: Remove temporary signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/nim-signing.jks"
+      - name: Export APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk NIM-0.1.0-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NIM-Android-0.1.0
+          path: NIM-0.1.0-debug.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NIM-Lint
+          path: app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
