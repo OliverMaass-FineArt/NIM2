@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'de.olivermaass.nim'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'de.olivermaass.nim'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    def keyFile = System.getenv('NIM_SIGNING_FILE')
+    if (keyFile) {
+        signingConfigs {
+            persistent {
+                storeFile file(keyFile)
+                storePassword System.getenv('NIM_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('NIM_KEY_ALIAS')
+                keyPassword System.getenv('NIM_KEY_PASSWORD')
+            }
+        }
+        buildTypes.debug.signingConfig = signingConfigs.persistent
+    }
+    buildTypes { release { minifyEnabled false } }
+}
