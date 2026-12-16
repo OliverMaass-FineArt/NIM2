@@ -6,8 +6,8 @@ android {
         applicationId 'de.olivermaass.nim'
         minSdk 23
         targetSdk 35
-        versionCode 5
-        versionName '0.5.0'
+        versionCode 6
+        versionName '0.6.0'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     def keyFile = System.getenv('NIM_SIGNING_FILE')
@@ -23,4 +23,18 @@ android {
         buildTypes.debug.signingConfig = signingConfigs.persistent
     }
     buildTypes { release { minifyEnabled false } }
+}
+
+// Opt-in host rendering checks only. The APK and the standard CI build stay dependency-free.
+if (project.hasProperty('nimRender')) {
+    android.sourceSets.test.java.srcDir rootProject.file('qa')
+    android.testOptions.unitTests.includeAndroidResources = true
+    dependencies {
+        testImplementation 'junit:junit:4.13.2'
+        testImplementation 'org.robolectric:robolectric:4.14.1'
+    }
+    tasks.withType(Test).configureEach {
+        systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+        systemProperty 'nim.frames', project.layout.buildDirectory.dir('nim-frames').get().asFile.absolutePath
+    }
 }

@@ -1,21 +1,14 @@
-# Grafikupdate 0.4.0 – Drei Schauplätze
+# Bild und Klang · 0.6.0
 
-- `forest.jpg`: überarbeiteter vorhandener Pilzwald.
-- `ruins.jpg`: neu erzeugte, eigenständige Illustration der Ruinenlichtung.
-- `waterfall.jpg`: Montage aus dem gespiegelten Wald und einem UI-freien Ausschnitt einer separaten Wasserfallillustration. Keine fest eingebrannten Spielfiguren oder Bedienelemente.
-- Die Bodenhöhe aller drei Bilder wurde spaltenweise an die gemeinsame Physik-Kurve angepasst. Laufweg und Rätselpositionen bleiben erhalten.
-- Alle 3 Hintergründe: 1920 × 720, JPEG; je 5,27 MiB bei ARGB_8888-Dekodierung (zusammen ca. 15,8 MiB), exklusive Sprites und Canvas.
-- NIM und Waldwesen: neue lokale Blink-Sprites aus den vorhandenen Figuren; weichere Bewegungsübergänge und veränderliche Körperhaltung. Keine vollwertige Skelett- oder vollständige Frame-by-Frame-Animation.
-- Lumi: dynamische Spur, Blinzeln, weiche Lichtaura. Waldwesen: mit Fortschritt aus der Deckung hervortreten. Schattenrätsel: mondsteinartiges Medaillon. Neue Rätselhinweise ohne Zwang zum Lesen.
-- HUD bleibt kompakt, äußere Bedienelemente und zugehörige Touch-Zonen rücken gemeinsam an den Rand bei breiten Displays.
-- Illustrationen sind KI-generiert bzw. bearbeitet. Alle Ressourcen sind im Paket enthalten. Die separate Waldwelten-Vorschau zeigt echte Hintergrunddateien, keinen Android-Screenshot.
+NIM, Schal, beide Körperbilder, Füße, Waldwesen, Stein, Pilze und die ersten drei Landschaften stammen aus dem übergebenen Projekt. Die Originalfigur nim.png bleibt als Referenz enthalten. Die Ansicht nutzt nim_body.png oder nim_blink.png mit zwei separaten Füßen. Beide Körperbilder haben dieselbe Unterkante. Ein gemeinsames 24 × 24-Verformungsgitter bewegt die Ohrspitzen unterschiedlich stark. Der Blick folgt der Höhe von Lumi und NIM dreht sich im Stand zu ihr. Das ist eine Sprite-Animation mit interpolierten Bewegungen.
 
-## Grenzen
+## Gemalte Ebenen
 
-Die Bilddateien sind statische Hauptillustrationen mit separat gezeichnetem Nebel, Licht, Vordergrund und Figuren. Eine echte, vollständig getrennte gemalte Parallax-Landschaft sowie fließend animierte Wasserfälle sind noch nicht umgesetzt. Die Passung von Füßen, Boden, Licht und Bild muss auf dem Gerät bewertet werden.
+- forest.jpg, ruins.jpg und waterfall.jpg bleiben bei 1920 × 720. Die Wasserfallmontage erhält bewegte Strähnen und Gischt. Drei Zeichen über dem Freund und der Lichtknopf zeigen das Halten. Der Freund hebt sich aus der Deckung und blinzelt bei einem Vertrauensschritt.
+- seed_grove.jpg und firefly_grove.jpg sind zwei neu KI-illustrierte Panoramen nach der vorhandenen Waldreferenz. Die Hälften des neuen Bildbogens wurden getrennt exportiert (1448 × 541). Ein 9 × 4-Gitter legt die helle Wegkante auf die zehn Stützstellen von SceneLayout.ground. Nur die Landschaft wird angepasst. Fußpunkte, Sprungphysik und Welt-Trefferzonen verwenden dieselbe Bodenkurve.
+- arch.png, fern.png, lantern.png und sapling.png sind einzeln exportierte transparente Motive eines neuen KI-illustrierten Bogens. Der Farn bewegt sich mit dem 1,22-Fachen der Kamera. Tor und Laterne wechseln die Beleuchtung mit der Lösung, der Baum wächst und erscheint im Finale wieder.
+- Die fünf decodierten Landschaften belegen rechnerisch rund 21,8 MiB bei vier Bytes pro Pixel. Sprites und GPU-Speicher kommen hinzu. Die Farbverläufe der Lichtquellen werden pro Farbton wiederverwendet. Landschaften bleiben überwiegend statisch, die Nebel-, Licht- und Vordergrundebenen bewegen sich getrennt.
 
-## 0.4: Lebendiger Wald
-Die vorhandenen illustrierten Hintergründe und Figurenassets bleiben unverändert. Kleine Lichtblumen und Mooswesen werden als native Canvas-Formen mit weichen Farbverläufen, bewegten Blatt-Ohren, Licht und Partikeln gezeichnet. Die großformatige handgemalte Charakter-/Hintergrundästhetik bleibt bestehen. Keine neuen handgemalten Sprite-Sequenzen.
+## Musik
 
-## 0.5: Neue Rätselgeschichten
-Zwei neu abgestimmte Farbvarianten der vorhandenen Hintergrunddateien (`seed_grove.jpg`, `firefly_grove.jpg`), unveränderte Bodenkurve. Keine neuen handgemalten Landschaften. Samen, Wasser, wachsender Baum, Glühwürmchen, Laterne und Erinnerungsbuch sind separat gezeichnete und animierte Canvas-Objekte. Fünf Hintergrundbitmaps benötigen bei 1920 × 720 ARGB_8888 etwa 26,4 MiB, zusätzlich zu anderen Ressourcen. Geräteperformance bleibt zu prüfen.
+Vier selbst synthetisierte, kurze Mono-WAVs mit 22.050 Hz ergänzen die sechs vorhandenen Aufnahmen. echo antwortet auf den Sprung, peek auf das Wiederauftauchen, petals begleitet die Blüte und nestle die Nähe nach einem falschen Ton. Stimmen und Hintergrundmusik respektieren die lokale Toneinstellung und die Pause. Kein Streaming.

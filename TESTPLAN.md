@@ -1,4 +1,27 @@
-# Gerätetest – NIM 0.5.0
+# Abnahme 0.6.0 · Eine echte Freundschaft
+
+## Ausgeführt
+
+- JDK 17, Gradle 8.10.2, AGP 8.8.2, Android SDK 35. Debug-APK und Lint lokal erfolgreich. Zwei Hinweise aus dem Ausgangsstand betreffen Querformat und die Backup-Konfiguration ab Android 12.
+- Die fünf Java-Programme aus dem Workflow prüfen 26, 674, 24.114, 211 und 6.021 Bedingungen. Zusammen 31.046 einschließlich wiederholter Frames und Grenzwerte. FriendshipTest prüft unter anderem Prioritäten, Ruhe, Pause, Abbruch, Szenenwechsel und die Reaktion auf einen falschen Ton.
+- Vier zusätzliche Tests der Android-Ansicht mit Robolectric 4.14.1, Android API 35 und nativer Grafik. In journey werden die Spielfigur an Testpositionen gesetzt, die Zeit schrittweise fortgeschrieben und die echten Touch-Handler angesteuert. Alle fünf zunächst gesperrten Tore, Rätsellösungen und das Finale werden geprüft. twoFingers prüft Gehen und Springen mit zwei Zeigern. resumeWide prüft einen simulierten Altstand mit Maske 7, Raum 3, Buchmaske 5 und Ton aus bei 1200 × 540 sowie Unterbrechung und Reset. duetsAndCancel prüft Blume, Sprungantwort, Eingabeabbruch und das gesperrte Tor.
+- Die Renderbilder zeigen die durch NimView gezeichnete Ansicht bei 960 × 540. Kein Emulator oder physisches Gerät. Die Tests messen weder Bildrate noch Klangqualität. Kein Run im entfernten Repository.
+
+## Wiederholen
+
+Standardablauf siehe .github/workflows/android.yml. Für die optionalen vier Ansichtstests im Projektverzeichnis mit installiertem SDK und Gradle ausführen
+
+```sh
+gradle -PnimRender -Pandroid.useAndroidX=true :app:testDebugUnitTest
+```
+
+Der erste Testlauf lädt Testbibliotheken und ein Android-Systemabbild für die JVM. Die Bilder liegen unter app/build/nim-frames. Die normale APK enthält keine Testbibliotheken.
+
+## Auf dem Gerät noch prüfen
+
+- Beim Start kurz warten, dann laufen, stehen bleiben, springen und nach der Landung loslassen. Im freien Raum das Verstecken und die Ruhepose abwarten. Jede Szene durch Berührung unterbrechen. Der Funkenstand bleibt gleich.
+- Beim Pilzkonzert eine falsche Taste antippen und sofort weiterspielen. Die Demonstration lässt sich durch einen Ton beenden. Am Wasserfall direkt auf dem Freund halten, zwischendurch loslassen und mit dem Lichtknopf fortsetzen.
+- Auf 16:9, 20:9 und Tablet Fußkontakt, Bedientasten neben Kameraausschnitten, Torwechsel, Wärme und Bildrate prüfen. Musik aus- und einschalten, sperren, entsperren und fortsetzen. Bestehende Installation nur mit passender Signatur aktualisieren.
 
 Die folgenden Punkte sind manuelle Abnahmetests, noch nicht als bestanden bestätigt.
 
@@ -37,7 +60,7 @@ Die folgenden Punkte sind manuelle Abnahmetests, noch nicht als bestanden bestä
 - Auf eine Lichtblume zulaufen und beobachten, wie sie sich öffnet; wieder weggehen, bis sie sich schließt. Antippen aus der Nähe erzeugt Pollen. Aus der Ferne bleibt sie unverändert.
 - Vor einem kleinen Mooswesen anhalten, auf Annäherung und Gruß achten. Bei erneutem Laufen weicht es zurück. In Nähe antippen. Kein Mondfunke darf vergeben werden.
 - Außerhalb der Rätselzone stehenbleiben: Lumi erkundet Pflanzen bzw. kreist um NIM. Weiterlaufen: Lumi folgt erneut. In der ungelösten Rätselzone muss die Hilfestellung Vorrang behalten.
-- Alle drei Pflichtaufgaben erneut lösen, vor und nach optionalen Begegnungen. Tore dürfen sich ausschließlich nach den ursprünglichen Lösungsbedingungen öffnen.
+- Alle fünf Pflichtaufgaben erneut lösen, vor und nach optionalen Begegnungen. Tore dürfen sich ausschließlich nach den ursprünglichen Lösungsbedingungen öffnen.
 - Klang deaktivieren: Begrüßung bleibt stumm. Pausieren und App in den Hintergrund legen: Begegnungssimulation darf nicht weiterlaufen.
 - Auf 16:9 und breitem Smartphone prüfen, dass Berührungen mit den gezeichneten Pflanzen/Mooswesen übereinstimmen und alle normalen Tasten funktionieren.
 - Bestehenden Spielstand mit identischer APK-Signatur übernehmen: Fortschritt bleibt bestehen; optionale Begegnungen beginnen pro Raum neu.
