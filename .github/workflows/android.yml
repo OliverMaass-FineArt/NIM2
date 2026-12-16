@@ -23,14 +23,15 @@ jobs:
         uses: android-actions/setup-android@v4
       - name: Install Android SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-      - name: Test puzzle logic, touch layout and living forest
+      - name: Test puzzles, touch layout, forest and friendship
         run: |
           mkdir -p /tmp/nim-tests
-          javac -d /tmp/nim-tests app/src/main/java/de/olivermaass/nim/PuzzleState.java app/src/main/java/de/olivermaass/nim/SceneLayout.java tests/PuzzleStateTest.java tests/SceneLayoutTest.java app/src/main/java/de/olivermaass/nim/LivingForest.java tests/LivingForestTest.java app/src/main/java/de/olivermaass/nim/MemoryBook.java tests/ForestStoriesTest.java
+          javac -d /tmp/nim-tests app/src/main/java/de/olivermaass/nim/PuzzleState.java app/src/main/java/de/olivermaass/nim/SceneLayout.java tests/PuzzleStateTest.java tests/SceneLayoutTest.java app/src/main/java/de/olivermaass/nim/LivingForest.java tests/LivingForestTest.java app/src/main/java/de/olivermaass/nim/MemoryBook.java tests/ForestStoriesTest.java app/src/main/java/de/olivermaass/nim/Friendship.java tests/FriendshipTest.java
           java -cp /tmp/nim-tests de.olivermaass.nim.PuzzleStateTest
           java -cp /tmp/nim-tests de.olivermaass.nim.SceneLayoutTest
           java -cp /tmp/nim-tests de.olivermaass.nim.LivingForestTest
           java -cp /tmp/nim-tests de.olivermaass.nim.ForestStoriesTest
+          java -cp /tmp/nim-tests de.olivermaass.nim.FriendshipTest
       - name: Build and lint
         env:
           NIM_KEYSTORE_BASE64: ${{ secrets.NIM_KEYSTORE_BASE64 }}
@@ -47,15 +48,15 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/nim-signing.jks"
       - name: Export APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk NIM-0.5.0-debug.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk NIM-0.6.0-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: NIM-Android-0.5.0
-          path: NIM-0.5.0-debug.apk
+          name: NIM-Android-0.6.0
+          path: NIM-0.6.0-debug.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: NIM-Lint
+          name: NIM-Lint-0.6.0
           path: app/build/reports/lint-results-debug.html
           if-no-files-found: ignore
